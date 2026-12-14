@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — a turn-based tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">◆</span>
+      <div>
+        <h1>Emberfall Tactics</h1>
+        <p id="map-name">Map 1 · Ember Ford</p>
+      </div>
+    </div>
+    <div id="turn-strip" aria-label="Turn order"></div>
+    <div id="phase-box">
+      <div id="phase-label">Your move</div>
+      <div id="round-label">Round 1</div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="768" height="576"></canvas>
+      <div id="banner" class="hidden"><span id="banner-text"></span></div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <h2 id="overlay-title">Victory</h2>
+          <p id="overlay-text"></p>
+          <div id="overlay-buttons">
+            <button id="overlay-next" class="btn primary">Next map</button>
+            <button id="overlay-retry" class="btn">Play again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="unit-panel">
+        <h2 id="unit-name">Select a unit</h2>
+        <p id="unit-class">Click one of your ember knights, or press Tab.</p>
+        <div id="unit-stats"></div>
+        <div id="unit-actions">
+          <button id="btn-ability" class="btn hidden"></button>
+          <button id="btn-wait" class="btn hidden">Wait</button>
+          <button id="btn-undo" class="btn hidden">Undo move</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="forecast-panel">
+        <h2>Battle forecast</h2>
+        <div id="forecast-body"></div>
+        <p id="forecast-note"></p>
+      </section>
+
+      <section class="panel" id="controls-panel">
+        <button id="btn-end-turn" class="btn primary big">End turn ⏎</button>
+        <div class="row">
+          <button id="btn-map1" class="btn small">Map 1 · Ford</button>
+          <button id="btn-map2" class="btn small">Map 2 · Keep</button>
+          <button id="btn-sound" class="btn small">Sound: on</button>
+        </div>
+        <p class="hint">Mouse / touch: select, move, attack.<br>
+        Keys: arrows move cursor · Enter confirm · Tab next unit · E end turn · Esc cancel.</p>
+        <p class="hint terrain-key">
+          <span class="sw forest"></span>Forest +20 evade ·
+          <span class="sw hill"></span>Hill +15 evade, +10 hit ·
+          <span class="sw fort"></span>Fort +25 evade, heals
+        </p>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>Battle log</h2>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

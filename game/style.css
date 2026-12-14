@@ -1,0 +1,127 @@
+/* Emberfall Tactics — layout and HUD styling. The board itself is canvas. */
+:root {
+  --ink: #f3e9d2;
+  --ink-dim: #c9b896;
+  --panel: #241a12;
+  --panel-edge: #57402a;
+  --ember: #ff8c42;
+  --ember-deep: #c8501e;
+  --ally: #ffd166;
+  --enemy: #ef476f;
+  --good: #8ac926;
+  --bad: #ff595e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #4a2c17 0%, #1c110a 55%, #120b06 100%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+  padding: 14px;
+}
+#app { max-width: 1160px; margin: 0 auto; }
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(180deg, #33221680, #241a1280);
+  border: 1px solid var(--panel-edge); border-radius: 14px;
+  padding: 10px 16px; margin-bottom: 12px;
+}
+#brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+#brand-mark { font-size: 34px; color: var(--ember); text-shadow: 0 0 14px #ff8c4288; }
+#brand h1 { font-size: 24px; letter-spacing: .04em; }
+#map-name { color: var(--ink-dim); font-size: 13px; }
+#turn-strip { flex: 1; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.turn-chip {
+  width: 38px; height: 38px; border-radius: 10px; position: relative;
+  display: grid; place-items: center; font-size: 19px;
+  background: #17100b; border: 2px solid #4a3520;
+}
+.turn-chip.ally { border-color: var(--ally); }
+.turn-chip.enemy { border-color: var(--enemy); }
+.turn-chip.done { opacity: .32; filter: grayscale(.8); }
+.turn-chip.active { box-shadow: 0 0 0 2px #fff3, 0 0 14px var(--ember); transform: translateY(-2px); }
+.turn-chip .hpbar {
+  position: absolute; left: 4px; right: 4px; bottom: 3px; height: 4px;
+  background: #000a; border-radius: 2px; overflow: hidden;
+}
+.turn-chip .hpbar i { display: block; height: 100%; background: var(--good); }
+#phase-box { text-align: right; min-width: 120px; }
+#phase-label { font-size: 19px; font-weight: bold; color: var(--ally); }
+#phase-label.enemy { color: var(--enemy); }
+#round-label { color: var(--ink-dim); font-size: 13px; }
+
+#stage { display: flex; gap: 12px; align-items: flex-start; }
+#board-wrap {
+  position: relative; flex: none;
+  border: 2px solid var(--panel-edge); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 18px 44px #000c;
+}
+#board { display: block; background: #2e4a22; cursor: pointer; touch-action: manipulation; }
+#banner {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  pointer-events: none; background: linear-gradient(90deg, transparent, #00000055, transparent);
+}
+#banner span {
+  font-size: 46px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ally); text-shadow: 0 3px 0 #000, 0 0 26px #ff8c42aa;
+}
+#banner.enemy span { color: var(--enemy); text-shadow: 0 3px 0 #000, 0 0 26px #ef476faa; }
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: #120b06b8; backdrop-filter: blur(2px);
+}
+#overlay-card {
+  background: linear-gradient(180deg, #3a2817, #241a12);
+  border: 2px solid var(--ember); border-radius: 16px;
+  padding: 30px 40px; text-align: center; box-shadow: 0 20px 50px #000;
+}
+#overlay-title { font-size: 44px; letter-spacing: .06em; color: var(--ally); margin-bottom: 8px; }
+#overlay-text { color: var(--ink-dim); margin-bottom: 20px; max-width: 380px; }
+#overlay-buttons { display: flex; gap: 10px; justify-content: center; }
+.hidden { display: none !important; }
+
+#sidebar { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 300px; }
+.panel {
+  background: linear-gradient(180deg, #2b1e13, var(--panel));
+  border: 1px solid var(--panel-edge); border-radius: 14px; padding: 14px 16px;
+}
+.panel h2 { font-size: 17px; letter-spacing: .03em; margin-bottom: 4px; }
+#unit-class { color: var(--ink-dim); font-size: 13px; margin-bottom: 10px; }
+#unit-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stat { background: #17100b; border: 1px solid #4a3520; border-radius: 10px; padding: 6px 4px; text-align: center; }
+.stat b { display: block; font-size: 17px; }
+.stat span { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-dim); }
+#unit-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-weight: bold; cursor: pointer;
+  color: var(--ink); background: #3a2817;
+  border: 1px solid var(--panel-edge); border-radius: 10px; padding: 9px 14px;
+}
+.btn:hover:not(:disabled) { background: #4a3520; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: linear-gradient(180deg, var(--ember), var(--ember-deep)); color: #fff7ea; border-color: #ffb37a; }
+.btn.big { width: 100%; font-size: 18px; padding: 13px; margin-bottom: 10px; }
+.btn.small { font-size: 13px; padding: 7px 10px; }
+.btn.armed { outline: 2px solid var(--ally); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.hint { color: var(--ink-dim); font-size: 12.5px; line-height: 1.55; margin-top: 10px; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.sw.forest { background: #2f6b33; } .sw.hill { background: #9a7b4f; } .sw.fort { background: #8d99ae; }
+
+#forecast-body { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; text-align: center; }
+.fighter { background: #17100b; border-radius: 10px; padding: 10px 6px; border: 1px solid #4a3520; }
+.fighter .face { font-size: 30px; }
+.fighter .fname { font-weight: bold; font-size: 14px; }
+.fighter .fnums { font-size: 13px; color: var(--ink-dim); line-height: 1.6; }
+.fighter .fnums b { color: var(--ink); font-size: 15px; }
+.fighter.ally { border-color: var(--ally); } .fighter.enemy { border-color: var(--enemy); }
+.vs { font-weight: bold; color: var(--ember); }
+#forecast-note { color: var(--ink-dim); font-size: 12.5px; margin-top: 8px; text-align: center; }
+
+#log { list-style: none; font-size: 13px; line-height: 1.5; max-height: 168px; overflow: hidden; }
+#log li { padding: 3px 0; border-bottom: 1px dashed #4a352055; color: var(--ink-dim); }
+#log li b { color: var(--ink); }
+#log li .hit { color: var(--ember); font-weight: bold; }
+#log li .miss { color: #9db4c0; font-style: italic; }
+#log li .heal { color: var(--good); font-weight: bold; }
+@media (max-width: 1120px) { #stage { flex-direction: column; } #sidebar { width: 100%; } }
